@@ -160,8 +160,9 @@ p.d{color:var(--mut);font-size:16.5px;line-height:1.6;margin-top:8px}
 /* campanha 2 */
 .auth{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,4vw,56px);align-items:center}
 .photo-evt{position:relative}
-.photo-evt .ph{aspect-ratio:4/5}
-.photo-evt .ph img{object-position:50% 30%}
+.photo-evt .ph{aspect-ratio:3/4;--fade:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,#000 4%,#000 86%,transparent 100%)}
+.photo-evt .ph img{transform:none}
+.photo-evt .ph img{object-position:50% 0%}
 .photo-evt::before{content:"";position:absolute;inset:-8% -12%;z-index:0;background:radial-gradient(ellipse at 50% 45%,rgba(46,76,128,.35),rgba(16,31,60,0) 65%);pointer-events:none}
 .auth-sec .card{background:var(--navy-2);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 20px 40px -22px rgba(0,0,0,.6)}
 .auth-sec .card h3{color:var(--on-navy)}
@@ -448,7 +449,7 @@ p.d{color:var(--mut);font-size:16.5px;line-height:1.6;margin-top:8px}
     </div>
     <div class="auth">
       <div class="photo-evt rv-photo">
-                <div class="ph"><img src="img/foto-evento.jpg" alt="Em pé no corredor de uma sala de evento" width="1125" height="1500" loading="lazy" data-par></div>
+                <div class="ph"><img src="img/foto-evento.jpg" alt="Em pé no corredor de uma sala de evento" width="1125" height="1500" loading="lazy"></div>
       </div>
       <div class="rows">
         <article class="card row rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h3>Perfil como vitrine</h3><p class="d">Conteúdo, credenciais e histórico que sustentam a decisão de investir.</p></div></article>
