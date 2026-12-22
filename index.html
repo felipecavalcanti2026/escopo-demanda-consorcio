@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demanda qualificada para consórcio · Proposta de escopo</title>
+<meta name="description" content="Um funil enxuto para atrair quem quer construir patrimônio, não quem procura a carta mais barata.">
+<meta name="theme-color" content="#101f3c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+:root{
+  --navy:#101f3c; --navy-2:#182b4d; --navy-3:#223a62; --navy-4:#2e4c80;
+  --gold:#c6a15b; --gold-ink:#8b6a2e; --gold-soft:rgba(198,161,91,.45);
+  --cream:#f5f1ea; --paper:#fdfcf7; --sand:#ebe4d6; --line:#e7dfcf;
+  --ink:#101f3c; --mut:#5a6178; --on-navy:#f5f1ea; --on-navy-mut:#b6bfd2;
+  --serif:"EB Garamond",Garamond,Georgia,serif; --sans:"DM Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --wrap:1180px;
+  --shadow-photo:0 2px 4px rgba(16,31,60,.06),0 14px 28px -8px rgba(16,31,60,.18),0 44px 90px -24px rgba(16,31,60,.42);
+  --shadow-card:0 1px 2px rgba(16,31,60,.04),0 10px 30px -14px rgba(16,31,60,.16);
+  --shadow-hover:0 2px 4px rgba(16,31,60,.05),0 24px 50px -18px rgba(16,31,60,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--cream)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:var(--navy)}
+.wrap{width:min(var(--wrap),100% - 48px);margin-inline:auto}
+section{position:relative}
+.sec{padding:clamp(96px,12vw,160px) 0}
+.navy{background:var(--navy);color:var(--on-navy)}
+.navy + .navy{border-top:1px solid rgba(255,255,255,.05)}
+
+/* type */
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-ink)}
+.navy .eyebrow{color:var(--gold)}
+.h2{font-family:var(--serif);font-weight:600;font-size:clamp(36px,4.6vw,58px);line-height:1.08;letter-spacing:-.012em;margin-top:18px;color:var(--ink);max-width:980px}
+.navy .h2{color:var(--on-navy)}
+.sec-head{margin-bottom:clamp(44px,5vw,64px)}
+.note{color:var(--mut);font-size:16.5px;margin-top:28px;max-width:1000px}
+h3{font-family:var(--sans);font-weight:700;font-size:21px;line-height:1.3;color:var(--ink);letter-spacing:-.005em}
+.navy h3{color:var(--on-navy)}
+p.d{color:var(--mut);font-size:16.5px;line-height:1.6;margin-top:8px}
+.navy p.d{color:var(--on-navy-mut)}
+
+/* progress + nav */
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .5s var(--ease),box-shadow .5s var(--ease),color .5s var(--ease);color:var(--on-navy)}
+.nav.solid{background:rgba(245,241,234,.84);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 var(--line);color:var(--ink)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:28px;transition:height .5s var(--ease)}
+.nav.solid .wrap{height:62px}
+.brand{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1;white-space:nowrap;display:flex;align-items:center;gap:12px}
+.brand i{width:11px;height:11px;border-radius:50%;background:var(--gold);display:block}
+.nav ul{display:flex;gap:26px;list-style:none}
+.nav ul a{position:relative;display:block;padding:6px 0;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;opacity:.85;transition:opacity .3s}
+.nav ul a:hover,.nav ul a.on{opacity:1}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.nav ul a:hover::after,.nav ul a.on::after{transform:scaleX(1)}
+.burger{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer;position:relative;color:inherit}
+.burger i{position:absolute;left:10px;right:10px;height:2px;background:currentColor;transition:transform .4s var(--ease),top .4s var(--ease)}
+.burger i:first-child{top:15px}.burger i:last-child{top:25px}
+.menu-open .burger i:first-child{top:20px;transform:rotate(45deg)}
+.menu-open .burger i:last-child{top:20px;transform:rotate(-45deg)}
+.drawer{position:fixed;inset:0;z-index:55;background:var(--navy);display:flex;align-items:center;opacity:0;pointer-events:none;transition:opacity .5s var(--ease);overflow:auto}
+.menu-open .drawer{opacity:1;pointer-events:auto}
+.menu-open .nav{color:var(--on-navy);background:transparent;box-shadow:none;backdrop-filter:none}
+.drawer ul{list-style:none;padding:110px 28px 40px}
+.drawer a{display:block;font-family:var(--serif);font-size:clamp(30px,8vw,44px);line-height:1.3;color:var(--on-navy)}
+.drawer a span{color:var(--gold);font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.2em;margin-right:14px;vertical-align:middle}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:130px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(40px,5vw,72px);align-items:center;position:relative;z-index:2}
+.hero .rule{width:92px;height:2px;background:var(--gold);margin-bottom:34px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(46px,5.7vw,84px);line-height:1.02;letter-spacing:-.02em;color:var(--on-navy)}
+.hero .sub{font-size:clamp(19px,1.9vw,24px);line-height:1.5;color:var(--on-navy-mut);margin-top:28px;max-width:620px}
+.hero .tag{margin-top:clamp(48px,7vw,96px)}
+.hero .line{display:block;overflow:hidden;padding-bottom:.08em}@media (min-width:961px){.hero .line{white-space:nowrap}}
+.hero .line > span{display:inline-block}
+.orbit{position:absolute;border-radius:50%;border:1.5px solid var(--gold-soft);pointer-events:none}
+.o1{width:780px;height:780px;right:-320px;top:-170px;opacity:.55}
+.o2{width:900px;height:900px;right:-470px;top:260px;opacity:.7}
+.photo-hero{position:relative;justify-self:end;width:min(100%,400px)}
+.photo-hero .sun{position:absolute;width:190px;height:190px;border-radius:50%;background:var(--gold);right:-56px;top:-58px;opacity:.95;z-index:0}
+.ph{position:relative;border-radius:20px;overflow:hidden;z-index:1;box-shadow:0 2px 6px rgba(0,0,0,.18),0 30px 60px -18px rgba(0,0,0,.55),0 70px 120px -40px rgba(0,0,0,.6)}
+.ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);will-change:transform}
+.photo-hero .ph{aspect-ratio:4/5}
+.photo-hero .ph img{object-position:50% 20%}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,31,60,0) 55%,rgba(16,31,60,.32));pointer-events:none}
+.scroll-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:3;width:1px;height:54px;background:linear-gradient(var(--gold),transparent);overflow:hidden}
+.scroll-cue::after{content:"";position:absolute;left:0;top:-20px;width:1px;height:20px;background:var(--on-navy);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{to{top:60px}}
+
+/* cards base */
+.card{background:var(--paper);border-radius:16px;box-shadow:var(--shadow-card);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+
+/* desafio */
+.chal{padding:36px 32px 56px;min-height:340px;position:relative;overflow:hidden}
+.chal .n{font-family:var(--serif);font-weight:600;font-size:56px;line-height:1;color:var(--gold);display:block;margin-bottom:22px}
+.chal::before{content:"";position:absolute;left:32px;right:32px;bottom:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.chal:hover::before{transform:scaleX(1)}
+
+/* tables */
+.tbl{border-radius:14px;overflow:hidden;box-shadow:var(--shadow-card);background:var(--cream)}
+.tbl table{width:100%;border-collapse:collapse;font-size:17px}
+.tbl th{background:var(--navy);color:var(--on-navy);text-align:left;font-weight:600;padding:22px 22px}
+.tbl th.g{color:var(--gold)}
+.tbl td{padding:22px 22px;border-top:1px solid #e2dccf;color:var(--mut);transition:background .4s}
+.tbl td.k{color:var(--ink);font-weight:700}
+.tbl td.hl{background:var(--sand);color:var(--ink);font-weight:700}
+.tbl tr:hover td{background:#efe9dd}
+.tbl tr:hover td.hl{background:#e4dbc8}
+.tbl td b{color:var(--ink);font-weight:700}
+.tbl tr.last td{background:var(--sand)}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* principio */
+.principle{padding:clamp(120px,15vw,200px) 0;overflow:hidden}
+.principle .wrap{max-width:1020px}
+.principle .h2{font-size:clamp(40px,5.6vw,72px);line-height:1.06}
+.principle .lead{font-size:clamp(19px,1.9vw,23px);line-height:1.55;color:var(--on-navy-mut);margin-top:32px;max-width:760px}
+.principle .pillars{font-family:var(--serif);font-size:clamp(26px,2.6vw,34px);color:var(--gold);margin-top:38px}
+.principle .o3{width:520px;height:520px;left:-260px;bottom:-200px;opacity:.6}
+
+/* funil */
+.funnel-wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,4vw,56px);align-items:center}
+.bars{display:flex;flex-direction:column;gap:22px;align-items:center}
+.bar{height:76px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--on-navy);font-weight:700;font-size:21px;box-shadow:0 14px 30px -16px rgba(16,31,60,.5);transition:transform .5s var(--ease),filter .5s}
+.bar:hover{transform:scale(1.03);filter:brightness(1.12)}
+.bar:nth-child(1){width:100%;background:var(--navy)}
+.bar:nth-child(2){width:86%;background:var(--navy-2)}
+.bar:nth-child(3){width:72%;background:var(--navy-3)}
+.bar:nth-child(4){width:58%;background:var(--navy-4)}
+.bar:nth-child(5){width:44%;background:var(--gold);color:var(--navy)}
+.steps-f{display:flex;flex-direction:column;gap:22px}
+.steps-f h3{font-size:20px}
+.steps-f p.d{margin-top:4px}
+
+/* campanha 1 */
+.split{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(32px,6vw,84px);align-items:center}
+.items{display:flex;flex-direction:column;gap:34px}
+.panel{background:var(--navy);color:var(--on-navy);border-radius:16px;padding:48px 40px 56px;box-shadow:var(--shadow-photo)}
+.panel h4{font-weight:700;font-size:23px;color:var(--gold)}
+.panel .bar-s{width:58px;height:2px;background:var(--gold);margin:22px 0 28px}
+.panel p{font-size:18px;line-height:1.6;margin-top:18px}
+.panel p:first-of-type{margin-top:0}
+
+/* campanha 2 */
+.auth{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(36px,5vw,72px);align-items:center}
+.photo-evt{position:relative}
+.photo-evt .ph{aspect-ratio:3/4;box-shadow:var(--shadow-photo)}
+.photo-evt .ph img{object-position:50% 30%}
+.photo-evt .ring{position:absolute;width:150px;height:150px;border-radius:50%;background:var(--gold);left:-40px;bottom:-40px;z-index:0;opacity:.9}
+.rows{display:flex;flex-direction:column;gap:22px}
+.row{display:flex;gap:26px;align-items:center;padding:30px 32px}
+.ico{flex:none;width:72px;height:72px;border-radius:50%;background:var(--navy);display:grid;place-items:center;color:var(--gold);transition:transform .6s var(--ease)}
+.card:hover .ico{transform:rotate(-8deg) scale(1.06)}
+.ico svg{width:26px;height:26px}
+.ico.sm{width:50px;height:50px}.ico.sm svg{width:20px;height:20px}
+.ico.md{width:62px;height:62px}.ico.md svg{width:24px;height:24px}
+
+/* landing mock */
+.lp{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,80px);align-items:center}
+.mock{background:var(--navy);border-radius:18px;padding:22px 22px 120px;box-shadow:var(--shadow-photo)}
+.dots{display:flex;gap:8px;margin-bottom:22px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--navy-4)}
+.dots i:first-child{background:var(--gold)}
+.mk-hero{background:var(--navy-2);border-radius:10px;padding:28px 22px 24px}
+.mk-hero .t{font-family:var(--serif);font-size:25px;color:var(--on-navy)}
+.mk-hero .l{height:9px;border-radius:9px;background:var(--navy-4);margin-top:14px;width:76%}
+.mk-hero .l + .l{width:56%;margin-top:10px}
+.mk-btn{display:inline-block;margin-top:22px;background:var(--gold);color:var(--navy);font-weight:700;font-size:15px;padding:11px 22px;border-radius:30px}
+.mk-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.mk-row span{background:var(--cream);border-radius:7px;padding:15px 12px;font-weight:700;font-size:15px}
+.mk-cta{margin-top:14px;background:var(--gold);border-radius:7px;padding:17px 18px;font-weight:700;font-size:16px;color:var(--navy)}
+.mk-btn,.mk-cta{animation:pulse 3.2s var(--ease) infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(198,161,91,0)}50%{box-shadow:0 0 0 8px rgba(198,161,91,.16)}}
+
+/* simulação */
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,72px);align-items:start}
+.sub-eb{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:28px}
+.fsteps{display:flex;flex-direction:column;gap:26px;position:relative}
+.fsteps::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:1.5px;background:linear-gradient(var(--gold),rgba(198,161,91,.15))}
+.fs{display:flex;gap:22px;align-items:center;position:relative}
+.fs .c{flex:none;width:56px;height:56px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:600;font-size:18px;box-shadow:0 0 0 6px var(--cream)}
+.fs h3{font-size:22px}
+.fs p.d{margin-top:2px}
+.grades{display:flex;flex-direction:column;gap:16px}
+.grade{display:flex;gap:22px;align-items:center;padding:20px 22px}
+.grade .L{flex:none;width:62px;height:62px;border-radius:9px;display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:34px}
+.grade.a .L{background:var(--gold);color:var(--navy)}
+.grade.b .L{background:var(--navy);color:var(--on-navy)}
+.grade.c .L{background:var(--sand);color:var(--navy)}
+.grade h3{font-size:20px}
+.grade p.d{margin-top:2px}
+.small{font-size:15px;color:var(--mut);margin-top:18px}
+
+/* prazo */
+.stairs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:end;border-bottom:2px solid var(--navy);min-height:420px}
+.stair{border-radius:14px 14px 0 0;padding:34px 28px;transform-origin:50% 100%}
+.stair h3{font-size:23px}
+.stair p{margin-top:14px;font-size:17.5px;line-height:1.6}
+.st1{background:var(--sand);height:220px}
+.st1 p{color:var(--mut)}
+.st2{background:var(--navy-2);height:300px;color:var(--on-navy)}
+.st2 h3{color:var(--on-navy)}.st2 p{color:var(--on-navy-mut)}
+.st3{background:var(--navy);height:385px;color:var(--on-navy)}
+.st3 h3{color:var(--gold)}.st3 p{color:var(--on-navy)}
+
+/* escopo */
+.scope{padding:32px 30px 40px;min-height:236px}
+.scope .ico{margin-bottom:22px}
+.scope h3{font-size:22px}
+
+/* cronograma */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.tl-head{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.tl-dot{flex:none;width:32px;height:32px;border-radius:50%;background:var(--navy);box-shadow:inset 0 0 0 3px var(--gold)}
+.tl-col:last-child .tl-dot{background:var(--gold);box-shadow:none}
+.tl-lab{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink);white-space:nowrap}
+.tl-line{flex:1;height:2px;background:var(--gold);transform-origin:left}
+.tl-card{padding:32px 28px 40px;min-height:270px}
+.tl-col:last-child .tl-card{background:var(--navy)}
+.tl-col:last-child .tl-card h3{color:var(--gold)}
+.tl-col:last-child .tl-card p.d{color:var(--on-navy)}
+.tl-card h3{font-size:22px}
+.tl-card p.d{margin-top:16px}
+
+/* acompanhamento */
+.acc{display:flex;gap:24px;padding:34px 32px;min-height:220px;align-items:flex-start}
+.acc h3{font-size:22px}
+
+/* próximo passo */
+.next{overflow:hidden;padding:clamp(110px,14vw,180px) 0}
+.next .h2{font-size:clamp(40px,5.4vw,68px)}
+.next .o4{width:560px;height:560px;right:-210px;top:-210px;opacity:.6}
+.next-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:clamp(70px,10vw,150px)}
+.ns{border-top:1.5px solid var(--gold);padding-top:26px}
+.ns .n{font-family:var(--serif);font-size:44px;line-height:1;color:var(--gold);display:block;margin-bottom:14px}
+.ns h3{font-size:22px}
+.foot{padding:40px 0;border-top:1px solid rgba(255,255,255,.08);background:var(--navy)}
+.foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.foot .wrap span:last-child{color:var(--on-navy-mut);font-weight:500;letter-spacing:.1em}
+
+/* reveal fallback */
+.js .rv{opacity:0;transform:translateY(34px)}
+
+/* responsive */
+@media (max-width:1080px){
+  .nav ul{display:none}.burger{display:block}
+}
+@media (max-width:960px){
+  .hero .wrap,.funnel-wrap,.split,.auth,.lp,.sim{grid-template-columns:1fr}
+  .photo-hero{justify-self:start;width:min(100%,400px);margin-top:20px}
+  .grid3,.tl{grid-template-columns:1fr 1fr}
+  .stairs{grid-template-columns:1fr;border-bottom:0;min-height:0;gap:14px}
+  .stair{height:auto!important;border-radius:14px}
+  .photo-evt{max-width:440px}
+  .next-grid{grid-template-columns:1fr;gap:40px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .grid3,.grid2,.tl{grid-template-columns:1fr}
+  .chal{min-height:0}
+  .bar{height:62px;font-size:18px}
+  .row{padding:24px 22px;gap:18px}.ico{width:58px;height:58px}
+  .tbl table{min-width:640px;font-size:15.5px}
+  .tbl th,.tbl td{padding:16px}
+  .photo-hero .sun{width:130px;height:130px;right:-24px;top:-40px}
+  .o1,.o2{opacity:.3}
+  .tl-card,.scope,.acc{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#topo" class="brand"><i></i>Demanda qualificada</a>
+    <ul>
+      <li><a href="#desafio">Desafio</a></li>
+      <li><a href="#funil">Funil</a></li>
+      <li><a href="#campanhas">Campanhas</a></li>
+      <li><a href="#rastreamento">Rastreamento</a></li>
+      <li><a href="#escopo">Escopo</a></li>
+      <li><a href="#cronograma">Cronograma</a></li>
+      <li><a href="#proximo">Próximo passo</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Abrir menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav class="drawer" id="drawer">
+  <ul>
+    <li><a href="#desafio"><span>01</span>Desafio</a></li>
+    <li><a href="#funil"><span>02</span>Funil</a></li>
+    <li><a href="#campanhas"><span>03</span>Campanhas</a></li>
+    <li><a href="#rastreamento"><span>04</span>Rastreamento</a></li>
+    <li><a href="#escopo"><span>05</span>Escopo</a></li>
+    <li><a href="#cronograma"><span>06</span>Cronograma</a></li>
+    <li><a href="#proximo"><span>07</span>Próximo passo</a></li>
+  </ul>
+</nav>
+
+<main>
+<!-- 1 · CAPA -->
+<section class="hero navy" id="topo">
+  <span class="orbit o1" data-orbit="1"></span>
+  <span class="orbit o2" data-orbit="-1"></span>
+  <div class="wrap">
+    <div>
+      <div class="rule h-in"></div>
+      <h1><span class="line"><span class="h-in">Demanda qualificada</span></span><span class="line"><span class="h-in">para consórcio</span></span></h1>
+      <p class="sub h-in">Um funil enxuto para atrair quem quer construir patrimônio, não quem procura a carta mais barata.</p>
+      <p class="eyebrow tag h-in">Proposta de escopo · Tráfego pago e conversão</p>
+    </div>
+    <div class="photo-hero h-photo">
+      <span class="sun" data-speed="-0.12"></span>
+      <div class="ph"><img src="img/foto-retrato.jpg" alt="Retrato profissional de braços cruzados" width="1080" height="1350" data-par></div>
+    </div>
+  </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<!-- 2 · DESAFIO -->
+<section class="sec" id="desafio">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">O desafio</p>
+      <h2 class="h2">Lead barato raramente vira carta de alto valor</h2>
+    </div>
+    <div class="grid3">
+      <article class="card chal rv"><span class="n">01</span><h3>Volume sem perfil</h3><p class="d">Anúncio que fala de parcela baixa atrai quem compara preço, não quem planeja construir patrimônio.</p></article>
+      <article class="card chal rv"><span class="n">02</span><h3>Comercial ocupado</h3><p class="d">O time gasta horas em conversas com quem não tem perfil nem momento para fechar.</p></article>
+      <article class="card chal rv"><span class="n">03</span><h3>Meta aprende errado</h3><p class="d">Sem rastreamento, a campanha otimiza para o clique mais fácil, e não para o cliente que compra.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · PONTO DE PARTIDA -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Ponto de partida</p>
+      <h2 class="h2">Hoje a campanha traz volume, mas não aprende qualidade</h2>
+    </div>
+    <div class="tbl rv"><div class="tbl-scroll">
+      <table>
+        <thead><tr><th style="width:24%"></th><th>Perfil e formulário nativo, sem pixel</th><th class="g">Com rastreamento completo</th></tr></thead>
+        <tbody>
+          <tr><td class="k">O que a Meta otimiza</td><td>Quem preenche o formulário mais fácil</td><td class="hl">Quem se parece com quem compra</td></tr>
+          <tr><td class="k">O que fica registrado</td><td>Só os dados dentro da plataforma</td><td class="hl">Visita, simulação, qualificação e venda</td></tr>
+          <tr><td class="k">Públicos disponíveis</td><td>Quem interagiu com perfil ou anúncio</td><td class="hl">Visitantes, simuladores e semelhantes</td></tr>
+          <tr><td class="k">Como o resultado é lido</td><td>Custo por lead</td><td class="hl">Custo por lead qualificado e por venda</td></tr>
+        </tbody>
+      </table>
+    </div></div>
+    <p class="note rv">O perfil e o formulário nativo continuam úteis. O que falta é o sinal de qualidade que mostra à campanha quem realmente vale a pena.</p>
+  </div>
+</section>
+
+<!-- 4 · PRINCÍPIO -->
+<section class="principle navy">
+  <span class="orbit o3" data-orbit="1"></span>
+  <div class="wrap">
+    <p class="eyebrow rv">O princípio</p>
+    <h2 class="h2 rv">A qualificação começa no anúncio, não no atendimento</h2>
+    <p class="lead rv">Toda a comunicação fala de alavancagem patrimonial. Quem procura apenas a parcela mais barata se afasta sozinho, e quem quer crescer chega pronto para conversar.</p>
+    <p class="pillars rv">Imóvel · Renda · Patrimônio</p>
+  </div>
+</section>
+
+<!-- 5 · FUNIL -->
+<section class="sec" id="funil">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">O funil</p>
+      <h2 class="h2">Quatro peças, um caminho até o lead qualificado</h2>
+    </div>
+    <div class="funnel-wrap">
+      <div class="bars" id="bars">
+        <div class="bar">Vídeo de topo</div>
+        <div class="bar">Seguidores</div>
+        <div class="bar">Landing page</div>
+        <div class="bar">Simulação</div>
+        <div class="bar">Comercial</div>
+      </div>
+      <div class="steps-f">
+        <div class="rv"><h3>Atrai</h3><p class="d">Campanha de visualização de vídeo leva a estratégia a quem ainda não conhece.</p></div>
+        <div class="rv"><h3>Aproxima</h3><p class="d">Campanha de seguidores transforma interesse em audiência do perfil.</p></div>
+        <div class="rv"><h3>Convence</h3><p class="d">A página apresenta o método, as provas e o convite para simular.</p></div>
+        <div class="rv"><h3>Qualifica</h3><p class="d">Objetivo, valor e prazo são coletados e cada lead recebe uma nota.</p></div>
+        <div class="rv"><h3>Converte</h3><p class="d">O lead chega com as respostas, e o comercial prioriza os melhores.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · CAMPANHA 1 -->
+<section class="sec" id="campanhas" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Campanha 1 · Topo de funil</p>
+      <h2 class="h2">O vídeo apresenta a estratégia a quem ainda não conhece</h2>
+    </div>
+    <div class="split">
+      <div class="items">
+        <div class="rv"><h3>Objetivo de visualização de vídeo</h3><p class="d">Entrega o conteúdo a muitas pessoas, com o menor custo por visualização.</p></div>
+        <div class="rv"><h3>Roteiros de alavancagem patrimonial</h3><p class="d">Vídeos curtos sobre construir patrimônio com consórcio, sem falar de parcela barata.</p></div>
+        <div class="rv"><h3>Segmentação por região e perfil</h3><p class="d">Anúncios concentrados nas praças atendidas e no público com poder de investimento.</p></div>
+      </div>
+      <aside class="panel rv">
+        <h4>O que essa campanha entrega</h4>
+        <div class="bar-s"></div>
+        <p>Alcance nas regiões atendidas, ao menor custo por pessoa.</p>
+        <p>Públicos de quem assistiu 50% e 75% dos vídeos, usados nas etapas seguintes.</p>
+        <p>Leitura de quais mensagens mais prendem a atenção.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · CAMPANHA 2 -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Campanha 2 · Autoridade</p>
+      <h2 class="h2">Seguidores qualificados viram uma audiência que volta</h2>
+    </div>
+    <div class="auth">
+      <div class="photo-evt rv-photo">
+        <span class="ring" data-speed="0.1"></span>
+        <div class="ph"><img src="img/foto-evento.jpg" alt="Em pé no corredor de uma sala de evento" width="1125" height="1500" loading="lazy" data-par></div>
+      </div>
+      <div class="rows">
+        <article class="card row rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h3>Perfil como vitrine</h3><p class="d">Conteúdo, credenciais e histórico que sustentam a decisão de investir.</p></div></article>
+        <article class="card row rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><h3>Audiência própria</h3><p class="d">Cada seguidor passa a ver os próximos conteúdos sem novo custo de alcance.</p></div></article>
+        <article class="card row rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><div><h3>Ponte para a simulação</h3><p class="d">O link do perfil leva quem se interessou direto para a landing page e a simulação.</p></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · LANDING PAGE -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Peça 3 · Landing page</p>
+      <h2 class="h2">A landing page transforma interesse em intenção</h2>
+    </div>
+    <div class="lp">
+      <div class="mock rv" aria-hidden="true">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="mk-hero"><div class="t">Promessa</div><div class="l"></div><div class="l"></div><span class="mk-btn">Simular</span></div>
+        <div class="mk-row"><span>Método</span><span>Provas</span><span>Dúvidas</span></div>
+        <div class="mk-cta">Falar com um especialista</div>
+      </div>
+      <div class="items">
+        <div class="rv"><h3>Promessa clara</h3><p class="d">Construir patrimônio com consórcio, dito logo na primeira dobra.</p></div>
+        <div class="rv"><h3>Método em etapas</h3><p class="d">Como a estratégia funciona, em linguagem simples e sem jargão.</p></div>
+        <div class="rv"><h3>Provas e credenciais</h3><p class="d">Certificações, histórico e depoimentos de clientes reais.</p></div>
+        <div class="rv"><h3>Chamadas para agir</h3><p class="d">Botões para simular e para falar com o comercial no WhatsApp.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · SIMULAÇÃO -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Peça 4 · Página de simulação</p>
+      <h2 class="h2">A simulação qualifica o lead antes do primeiro contato</h2>
+    </div>
+    <div class="sim">
+      <div>
+        <p class="sub-eb rv">Formulário em etapas</p>
+        <div class="fsteps">
+          <div class="fs rv"><span class="c">1</span><div><h3>Objetivo</h3><p class="d">Imóvel, veículo ou investimento</p></div></div>
+          <div class="fs rv"><span class="c">2</span><div><h3>Valor</h3><p class="d">Crédito desejado ou investimento mensal</p></div></div>
+          <div class="fs rv"><span class="c">3</span><div><h3>Prazo</h3><p class="d">Quando pretende começar</p></div></div>
+          <div class="fs rv"><span class="c">4</span><div><h3>Contato</h3><p class="d">Nome, WhatsApp e e-mail</p></div></div>
+        </div>
+      </div>
+      <div>
+        <p class="sub-eb rv">Nota automática do lead</p>
+        <div class="grades">
+          <article class="card grade a rv"><span class="L">A</span><div><h3>Alto valor e prazo curto</h3><p class="d">Prioridade de atendimento</p></div></article>
+          <article class="card grade b rv"><span class="L">B</span><div><h3>Bom potencial</h3><p class="d">Atender e acompanhar de perto</p></div></article>
+          <article class="card grade c rv"><span class="L">C</span><div><h3>Início de jornada</h3><p class="d">Nutrir com conteúdo até amadurecer</p></div></article>
+        </div>
+        <p class="small rv">Critérios ajustados ao perfil de cliente da operação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · RASTREAMENTO -->
+<section class="sec" id="rastreamento" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Rastreamento</p>
+      <h2 class="h2">A Meta aprende com cada etapa do funil</h2>
+    </div>
+    <div class="tbl rv"><div class="tbl-scroll">
+      <table>
+        <thead><tr><th>Etapa</th><th class="g">Evento na Meta</th><th>Para que serve</th></tr></thead>
+        <tbody>
+          <tr><td>Visita às páginas</td><td><b>PageView</b></td><td>Mede o alcance de cada página</td></tr>
+          <tr><td>Início da simulação</td><td><b>Início de simulação</b></td><td>Mostra quem demonstrou intenção</td></tr>
+          <tr><td>Simulação concluída</td><td><b>Lead</b></td><td>Conta leads reais, sem duplicidade</td></tr>
+          <tr><td>Lead qualificado</td><td><b>QualifiedLead</b></td><td>Ensina a Meta qual perfil buscar</td></tr>
+          <tr class="last"><td>Reunião e venda</td><td><b>Schedule e Purchase</b></td><td>Liga o investimento ao resultado</td></tr>
+        </tbody>
+      </table>
+    </div></div>
+    <p class="note rv">Pixel, Gerenciador de Tags e API de Conversões configurados do zero. Os sinais de qualificação, reunião e venda partem do CRM, integrado à Meta.</p>
+  </div>
+</section>
+
+<!-- 11 · MÉDIO E LONGO PRAZO -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Médio e longo prazo</p>
+      <h2 class="h2">Quanto mais tempo medindo, mais preciso fica o público</h2>
+    </div>
+    <div class="stairs" id="stairs">
+      <div class="stair st1"><h3>Primeiros meses</h3><p>Pixel e API de Conversões coletam dados, e a Meta começa a reconhecer o perfil.</p></div>
+      <div class="stair st2"><h3>Médio prazo</h3><p>Públicos próprios ganham volume: visitantes, quem simulou e semelhantes a clientes.</p></div>
+      <div class="stair st3"><h3>Longo prazo</h3><p>Campanhas otimizadas para lead qualificado e venda, com decisões baseadas em resultado, não em clique.</p></div>
+    </div>
+    <p class="note rv">Cada mês sem rastreamento é um mês de dados que não volta.</p>
+  </div>
+</section>
+
+<!-- 12 · ESCOPO -->
+<section class="sec" id="escopo" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Escopo</p>
+      <h2 class="h2">O que está incluso</h2>
+    </div>
+    <div class="grid3">
+      <article class="card scope rv"><span class="ico md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><h3>Landing page</h3><p class="d">Apresenta o método e leva para a simulação.</p></article>
+      <article class="card scope rv"><span class="ico md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Página de simulação</h3><p class="d">Formulário em etapas, com nota de qualificação.</p></article>
+      <article class="card scope rv"><span class="ico md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5v17l14-8.5z"/></svg></span><h3>Campanha de vídeo</h3><p class="d">Estrutura, públicos e otimização do topo de funil.</p></article>
+      <article class="card scope rv"><span class="ico md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>Campanha de seguidores</h3><p class="d">Audiência qualificada crescendo no perfil.</p></article>
+      <article class="card scope rv"><span class="ico md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m7 15 4-4 3 3 4-5"/></svg></span><h3>Rastreamento completo</h3><p class="d">Pixel, GTM e API de Conversões em cada etapa.</p></article>
+      <article class="card scope rv"><span class="ico md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><rect x="5" y="11" width="4" height="10" rx="1"/><rect x="10" y="5" width="4" height="16" rx="1"/><rect x="15" y="9" width="4" height="12" rx="1"/></svg></span><h3>Acompanhamento</h3><p class="d">Painel de resultados e otimização contínua.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · CRONOGRAMA -->
+<section class="sec" id="cronograma" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Cronograma</p>
+      <h2 class="h2">Implantação em quatro fases</h2>
+    </div>
+    <div class="tl" id="tl">
+      <div class="tl-col"><div class="tl-head"><span class="tl-dot"></span><span class="tl-lab">FASE 1</span><span class="tl-line"></span></div><article class="card tl-card"><h3>Diagnóstico e posicionamento</h3><p class="d">Público, regiões atendidas, mensagem e oferta definidos antes de qualquer anúncio.</p></article></div>
+      <div class="tl-col"><div class="tl-head"><span class="tl-dot"></span><span class="tl-lab">FASE 2</span><span class="tl-line"></span></div><article class="card tl-card"><h3>Páginas e rastreamento</h3><p class="d">Landing page, simulação, pixel, GTM e API de Conversões prontos e testados.</p></article></div>
+      <div class="tl-col"><div class="tl-head"><span class="tl-dot"></span><span class="tl-lab">FASE 3</span><span class="tl-line"></span></div><article class="card tl-card"><h3>Campanhas no ar</h3><p class="d">Vídeo de topo e seguidores rodando com os primeiros criativos.</p></article></div>
+      <div class="tl-col"><div class="tl-head"><span class="tl-dot"></span><span class="tl-lab">FASE 4</span></div><article class="card tl-card"><h3>Otimização contínua</h3><p class="d">Criativos, públicos e páginas ajustados a partir dos dados.</p></article></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · ACOMPANHAMENTO -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Acompanhamento</p>
+      <h2 class="h2">Resultado acompanhado de perto, com números à vista</h2>
+    </div>
+    <div class="grid2">
+      <article class="card acc rv"><span class="ico md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><rect x="5" y="11" width="4" height="10" rx="1"/><rect x="10" y="5" width="4" height="16" rx="1"/><rect x="15" y="9" width="4" height="12" rx="1"/></svg></span><div><h3>Painel de desempenho</h3><p class="d">Investimento, alcance, seguidores e leads atualizados em um só lugar.</p></div></article>
+      <article class="card acc rv"><span class="ico md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span><div><h3>Qualidade dos leads</h3><p class="d">Leads por nota A, B e C e por origem, não só por volume.</p></div></article>
+      <article class="card acc rv"><span class="ico md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span><div><h3>Otimização contínua</h3><p class="d">Criativos e públicos ajustados conforme o que os dados mostram.</p></div></article>
+      <article class="card acc rv"><span class="ico md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><div><h3>Alinhamento com o comercial</h3><p class="d">Conversas periódicas para entender o que vira venda e ajustar a rota.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · PRÓXIMO PASSO -->
+<section class="next navy" id="proximo">
+  <span class="orbit o4" data-orbit="-1"></span>
+  <div class="wrap">
+    <p class="eyebrow rv">Próximo passo</p>
+    <h2 class="h2 rv">Aprovar o escopo e começar a construir a demanda certa</h2>
+    <div class="next-grid">
+      <div class="ns rv"><span class="n">1</span><h3>Aprovação da proposta</h3><p class="d">Escopo e investimento alinhados.</p></div>
+      <div class="ns rv"><span class="n">2</span><h3>Acesso às contas</h3><p class="d">Gerenciador de anúncios, domínio e perfil.</p></div>
+      <div class="ns rv"><span class="n">3</span><h3>Início da implantação</h3><p class="d">Diagnóstico, posicionamento e construção das páginas.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>Proposta de escopo · Tráfego pago e conversão</span><span>Demanda qualificada para consórcio</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var nav=document.getElementById('nav'),prog=document.getElementById('progress'),hero=document.getElementById('topo');
+  function onScroll(){
+    var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
+    prog.style.transform='scaleX('+(h>0?y/h:0)+')';
+    nav.classList.toggle('solid',y>hero.offsetHeight-80);
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // menu
+  var b=document.getElementById('burger');
+  b.addEventListener('click',function(){document.body.classList.toggle('menu-open')});
+  document.querySelectorAll('#drawer a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open')})});
+
+  // active link
+  var links=[].slice.call(document.querySelectorAll('.nav ul a'));
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(function(l){var s=document.querySelector(l.getAttribute('href'));if(s)io.observe(s)});
+
+  if(!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.documentElement.classList.add('js');
+  gsap.registerPlugin(ScrollTrigger);
+
+  var lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({lerp:.09});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{offset:-60,duration:1.4}):t.scrollIntoView({behavior:'smooth'})});
+  });
+
+  // hero intro
+  var tl=gsap.timeline({defaults:{ease:'expo.out'}});
+  tl.from('.hero .rule',{scaleX:0,transformOrigin:'left',duration:1.2})
+    .from('.hero .line > span',{yPercent:110,duration:1.4,stagger:.12},'-=.9')
+    .from('.hero .sub',{y:24,opacity:0,duration:1.2},'-=1')
+    .from('.hero .tag',{y:16,opacity:0,duration:1},'-=.9')
+    .from('.photo-hero .ph',{clipPath:'inset(100% 0 0 0 round 20px)',duration:1.6,ease:'expo.inOut'},.15)
+    .from('.photo-hero .sun',{scale:0,duration:1.4},'-=1')
+    .from('.orbit.o1,.orbit.o2',{scale:.85,opacity:0,duration:2,stagger:.15},0);
+
+  // reveals
+  ScrollTrigger.batch('.rv',{start:'top 88%',once:true,onEnter:function(els){gsap.to(els,{opacity:1,y:0,duration:1.1,ease:'expo.out',stagger:.09})}});
+
+  // photo reveal + parallax
+  gsap.from('.photo-evt .ph',{clipPath:'inset(0 0 100% 0 round 20px)',duration:1.6,ease:'expo.inOut',scrollTrigger:{trigger:'.photo-evt',start:'top 80%'}});
+  gsap.from('.photo-evt .ring',{scale:0,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:'.photo-evt',start:'top 70%'}});
+  document.querySelectorAll('[data-par]').forEach(function(img){
+    gsap.fromTo(img,{yPercent:-4},{yPercent:4,ease:'none',scrollTrigger:{trigger:img.closest('.ph'),start:'top bottom',end:'bottom top',scrub:true}});
+  });
+  document.querySelectorAll('[data-speed]').forEach(function(el){
+    var s=parseFloat(el.dataset.speed);
+    gsap.to(el,{y:function(){return s*400},ease:'none',scrollTrigger:{trigger:el.parentNode,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+  document.querySelectorAll('[data-orbit]').forEach(function(el){
+    gsap.to(el,{rotate:40*parseFloat(el.dataset.orbit),y:60,ease:'none',scrollTrigger:{trigger:el.parentNode,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+
+  // funnel bars
+  gsap.from("#bars .bar",{opacity:0,y:26,clipPath:"inset(0 50% 0 50% round 10px)",duration:1.3,ease:"expo.out",stagger:.12,scrollTrigger:{trigger:'#bars',start:'top 80%'}});
+
+  // stairs
+  if(innerWidth>960){
+    gsap.from('#stairs .stair',{scaleY:0,duration:1.4,ease:'expo.out',stagger:.18,scrollTrigger:{trigger:'#stairs',start:'top 80%'}});
+    gsap.from('#stairs .stair > *',{opacity:0,y:16,duration:.9,stagger:.08,delay:.5,scrollTrigger:{trigger:'#stairs',start:'top 80%'}});
+  }else{
+    gsap.from('#stairs .stair',{opacity:0,y:30,duration:1,stagger:.12,scrollTrigger:{trigger:'#stairs',start:'top 85%'}});
+  }
+
+  // timeline
+  var tt=gsap.timeline({scrollTrigger:{trigger:'#tl',start:'top 80%'}});
+  document.querySelectorAll('#tl .tl-col').forEach(function(c,i){
+    tt.from(c.querySelector('.tl-dot'),{scale:0,duration:.6,ease:'back.out(2)'},i*.35)
+      .from(c.querySelector('.tl-lab'),{opacity:0,x:-10,duration:.5},i*.35+.1)
+      .from(c.querySelector('.tl-card'),{opacity:0,y:30,duration:1,ease:'expo.out'},i*.35+.15);
+    var ln=c.querySelector('.tl-line');if(ln)tt.from(ln,{scaleX:0,duration:.6,ease:'power2.inOut'},i*.35+.3);
+  });
+
+  addEventListener('load',function(){ScrollTrigger.refresh()});
+})();
+</script>
+</body>
+</html>
