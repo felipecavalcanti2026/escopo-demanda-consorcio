@@ -77,7 +77,8 @@ p.d{color:var(--mut);font-size:16.5px;line-height:1.6;margin-top:8px}
 
 /* hero */
 .hero{min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:130px 0 90px}
-.hero .wrap{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(40px,5vw,72px);align-items:center;position:relative;z-index:2}
+.hero .wrap{position:relative;z-index:2}
+.hero .wrap > div:first-child{max-width:760px}
 .hero .rule{width:92px;height:2px;background:var(--gold);margin-bottom:34px}
 .hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(46px,5.7vw,84px);line-height:1.02;letter-spacing:-.02em;color:var(--on-navy)}
 .hero .sub{font-size:clamp(19px,1.9vw,24px);line-height:1.5;color:var(--on-navy-mut);margin-top:28px;max-width:620px}
@@ -87,14 +88,14 @@ p.d{color:var(--mut);font-size:16.5px;line-height:1.6;margin-top:8px}
 .orbit{position:absolute;border-radius:50%;border:1.5px solid var(--gold-soft);pointer-events:none}
 .o1{width:780px;height:780px;right:-320px;top:-170px;opacity:.55}
 .o2{width:900px;height:900px;right:-470px;top:260px;opacity:.7}
-.photo-hero{position:relative;justify-self:end;width:min(100%,400px)}
-.photo-hero .sun{position:absolute;width:170px;height:170px;border-radius:50%;background:var(--gold);right:-150px;top:-96px;opacity:.95;z-index:0}
-.ph{position:relative;overflow:hidden;z-index:1;--fade:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 10%,#000 24%,#000 76%,rgba(0,0,0,.55) 90%,transparent 100%),linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 8%,#000 20%,#000 64%,rgba(0,0,0,.5) 84%,transparent 100%);-webkit-mask-image:var(--fade);mask-image:var(--fade);-webkit-mask-composite:source-in;mask-composite:intersect}
+.photo-hero{position:absolute;top:0;bottom:0;right:0;width:min(52vw,820px);z-index:1}
+.photo-hero .sun{display:none}
+.ph{position:relative;overflow:hidden;z-index:1;--fade:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 8%,#000 84%,transparent 100%);-webkit-mask-image:var(--fade);mask-image:var(--fade);-webkit-mask-composite:source-in;mask-composite:intersect}
 .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);will-change:transform}
-.photo-hero .ph{aspect-ratio:4/5}
-.photo-hero .ph img{object-position:50% 20%}
-.ph::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px 40px var(--navy);background:radial-gradient(ellipse 80% 75% at 50% 40%,rgba(16,31,60,0) 45%,rgba(16,31,60,.55) 85%,var(--navy) 100%),linear-gradient(180deg,rgba(16,31,60,.25) 0%,rgba(16,31,60,0) 22%,rgba(16,31,60,0) 62%,var(--navy) 100%)}
-.ph::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(200deg,rgba(16,31,60,0) 40%,rgba(16,31,60,.28) 100%);mix-blend-mode:multiply}
+.photo-hero .ph{height:100%;--fade:linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 14%,#000 32%),linear-gradient(180deg,transparent 0,#000 14%,#000 82%,transparent 100%)}
+.photo-hero .ph img{object-position:58% 18%}
+.ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(16,31,60,0) 70%,rgba(16,31,60,.3) 100%)}
+
 .scroll-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:3;width:1px;height:54px;background:linear-gradient(var(--gold),transparent);overflow:hidden}
 .scroll-cue::after{content:"";position:absolute;left:0;top:-20px;width:1px;height:20px;background:var(--on-navy);animation:cue 2.2s var(--ease) infinite}
 @keyframes cue{to{top:60px}}
@@ -157,9 +158,9 @@ p.d{color:var(--mut);font-size:16.5px;line-height:1.6;margin-top:8px}
 .panel p:first-of-type{margin-top:0}
 
 /* campanha 2 */
-.auth{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(36px,5vw,72px);align-items:center}
+.auth{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,4vw,56px);align-items:center}
 .photo-evt{position:relative}
-.photo-evt .ph{aspect-ratio:3/4}
+.photo-evt .ph{aspect-ratio:4/5}
 .photo-evt .ph img{object-position:50% 30%}
 .photo-evt::before{content:"";position:absolute;inset:-8% -12%;z-index:0;background:radial-gradient(ellipse at 50% 45%,rgba(46,76,128,.35),rgba(16,31,60,0) 65%);pointer-events:none}
 .auth-sec .card{background:var(--navy-2);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 20px 40px -22px rgba(0,0,0,.6)}
@@ -266,11 +267,13 @@ p.d{color:var(--mut);font-size:16.5px;line-height:1.6;margin-top:8px}
 }
 @media (max-width:960px){
   .hero .wrap,.funnel-wrap,.split,.auth,.lp,.sim{grid-template-columns:1fr}
-  .photo-hero{justify-self:start;width:min(100%,400px);margin-top:20px}
+  .hero{flex-direction:column;align-items:stretch;padding-bottom:40px}
+  .photo-hero{position:relative;width:100%;height:auto;margin-top:36px}
+  .photo-hero .ph{height:auto;aspect-ratio:4/5;--fade:linear-gradient(180deg,transparent 0,#000 10%,#000 85%,transparent 100%)}
   .grid3,.tl{grid-template-columns:1fr 1fr}
   .stairs{grid-template-columns:1fr;border-bottom:0;min-height:0;gap:14px}
   .stair{height:auto!important;border-radius:14px}
-  .photo-evt{max-width:440px}
+  .photo-evt{max-width:560px}
   .next-grid{grid-template-columns:1fr;gap:40px}
 }
 @media (max-width:640px){
@@ -330,10 +333,10 @@ p.d{color:var(--mut);font-size:16.5px;line-height:1.6;margin-top:8px}
       <p class="sub h-in">Um funil enxuto para atrair quem quer construir patrimônio, não quem procura a carta mais barata.</p>
       <p class="eyebrow tag h-in">Proposta de escopo · Tráfego pago e conversão</p>
     </div>
-    <div class="photo-hero h-photo">
-      <span class="sun" data-speed="-0.12"></span>
-      <div class="ph"><img src="img/foto-retrato.jpg" alt="Retrato profissional de braços cruzados" width="1080" height="1350" data-par></div>
-    </div>
+  </div>
+  <div class="photo-hero h-photo">
+    <span class="sun" data-speed="-0.12"></span>
+    <div class="ph"><img src="img/foto-retrato.jpg" alt="Retrato profissional de braços cruzados" width="1080" height="1350" data-par></div>
   </div>
   <span class="scroll-cue" aria-hidden="true"></span>
 </section>
@@ -660,7 +663,6 @@ p.d{color:var(--mut);font-size:16.5px;line-height:1.6;margin-top:8px}
     .from('.hero .sub',{y:24,opacity:0,duration:1.2},'-=1')
     .from('.hero .tag',{y:16,opacity:0,duration:1},'-=.9')
     .from('.photo-hero .ph',{opacity:0,scale:1.06,duration:2,ease:'expo.out'},.15)
-    .from('.photo-hero .sun',{scale:0,duration:1.4},'-=1')
     .from('.orbit.o1,.orbit.o2',{scale:.85,opacity:0,duration:2,stagger:.15},0);
 
   // reveals
