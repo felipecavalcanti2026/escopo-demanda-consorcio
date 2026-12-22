@@ -259,6 +259,49 @@ p.d{color:var(--mut);font-size:16.5px;line-height:1.6;margin-top:8px}
 .foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 .foot .wrap span:last-child{color:var(--on-navy-mut);font-weight:500;letter-spacing:.1em}
 
+/* diagnóstico da página atual */
+.diag{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(40px,6vw,88px);align-items:start}
+.phone-col{position:sticky;top:96px}
+.phone{position:relative;width:min(100%,330px);margin-inline:auto;background:#fff;border-radius:38px;padding:14px;box-shadow:0 2px 4px rgba(16,31,60,.06),0 30px 70px -24px rgba(16,31,60,.35)}
+.phone .scr{background:#f3f1ee;border-radius:28px;padding:34px 20px 30px;text-align:center;min-height:560px}
+.phone .url{font-size:11.5px;color:#8a8f9c;letter-spacing:.02em;margin-bottom:22px}
+.phone .av{width:78px;height:78px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(135deg,#d9d3c8,#bfb7a8)}
+.phone .nm{font-weight:700;font-size:18px;color:#222}
+.phone .bio{margin:14px auto 0;display:flex;flex-direction:column;gap:6px;align-items:center}
+.phone .bio i{display:block;height:7px;border-radius:7px;background:#d6d2cb}
+.phone .icons{display:flex;justify-content:center;gap:12px;margin:22px 0 20px}
+.phone .icons span{width:34px;height:34px;border-radius:50%;background:#e2ded7;display:grid;place-items:center;font-size:10px;font-weight:700;color:#6b6f7b}
+.phone .lk{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:10px;margin-top:12px;text-align:left;font-size:13.5px;font-weight:600;color:#222;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.phone .lk b{flex:none;width:42px;height:42px;border-radius:10px;background:#dcd6cc}
+.phone .wa{display:block;margin-top:26px;font-size:11.5px;color:#8a8f9c}
+.phone .wa em{font-style:normal;color:#1f9d55;font-weight:700}
+.pin{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:700;font-size:13px;display:grid;place-items:center;box-shadow:0 0 0 5px rgba(198,161,91,.22),0 6px 14px -4px rgba(16,31,60,.4);z-index:2;animation:pin 2.8s var(--ease) infinite}
+@keyframes pin{0%,100%{box-shadow:0 0 0 5px rgba(198,161,91,.22),0 6px 14px -4px rgba(16,31,60,.4)}50%{box-shadow:0 0 0 10px rgba(198,161,91,.08),0 6px 14px -4px rgba(16,31,60,.4)}}
+.phone-cap{text-align:center;font-size:13.5px;color:var(--mut);margin-top:20px}
+.flaws{display:flex;flex-direction:column;gap:16px}
+.flaw{display:flex;gap:22px;padding:26px 28px;align-items:flex-start}
+.flaw .k{flex:none;width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:15px}
+.flaw h3{font-size:20px}
+.flaw.crit{background:var(--navy)}
+.flaw.crit h3{color:var(--gold)}
+.flaw.crit p.d{color:var(--on-navy)}
+.flaw.crit .k{background:var(--gold);color:var(--navy)}
+.flaw .tagc{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);background:var(--gold);border-radius:20px;padding:3px 10px;margin-bottom:10px}
+.flow{margin-top:clamp(56px,7vw,88px);display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.flow .fl{padding:30px 30px 34px}
+.flow .fl.now{background:var(--sand)}
+.flow .fl.new{background:var(--navy)}
+.flow .fl .eyebrow{display:block;margin-bottom:18px}
+.flow .fl.new .eyebrow{color:var(--gold)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.chain span{font-weight:600;font-size:15.5px;padding:9px 15px;border-radius:30px;background:var(--paper);color:var(--ink)}
+.chain i{font-style:normal;color:var(--gold-ink);font-weight:700}
+.fl.new .chain span{background:var(--navy-2);color:var(--on-navy)}
+.fl.new .chain span.g{background:var(--gold);color:var(--navy)}
+.fl.new .chain i{color:var(--gold)}
+.flow .fl p{margin-top:18px;font-size:15.5px;color:var(--mut)}
+.flow .fl.new p{color:var(--on-navy-mut)}
+
 /* reveal fallback */
 .js .rv{opacity:0;transform:translateY(34px)}
 
@@ -267,6 +310,8 @@ p.d{color:var(--mut);font-size:16.5px;line-height:1.6;margin-top:8px}
   .nav ul{display:none}.burger{display:block}
 }
 @media (max-width:960px){
+  .diag,.flow{grid-template-columns:1fr}
+  .phone-col{position:relative;top:0}
   .hero .wrap,.funnel-wrap,.split,.auth,.lp,.sim{grid-template-columns:1fr}
   .hero{flex-direction:column;align-items:stretch;padding-bottom:40px}
   .photo-hero{position:relative;width:100%;height:auto;margin-top:36px}
@@ -278,6 +323,7 @@ p.d{color:var(--mut);font-size:16.5px;line-height:1.6;margin-top:8px}
   .next-grid{grid-template-columns:1fr;gap:40px}
 }
 @media (max-width:640px){
+  .flaw{padding:22px 20px;gap:16px}
   body{font-size:16px}
   .grid3,.grid2,.tl{grid-template-columns:1fr}
   .chal{min-height:0}
@@ -300,6 +346,7 @@ p.d{color:var(--mut);font-size:16.5px;line-height:1.6;margin-top:8px}
     <a href="#topo" class="brand"><i></i>Demanda qualificada</a>
     <ul>
       <li><a href="#desafio">Desafio</a></li>
+      <li><a href="#pagina-atual">Página atual</a></li>
       <li><a href="#funil">Funil</a></li>
       <li><a href="#campanhas">Campanhas</a></li>
       <li><a href="#rastreamento">Rastreamento</a></li>
@@ -353,6 +400,50 @@ p.d{color:var(--mut);font-size:16.5px;line-height:1.6;margin-top:8px}
       <article class="card chal rv"><span class="n">01</span><h3>Volume sem perfil</h3><p class="d">Anúncio que fala de parcela baixa atrai quem compara preço, não quem planeja construir patrimônio.</p></article>
       <article class="card chal rv"><span class="n">02</span><h3>Comercial ocupado</h3><p class="d">O time gasta horas em conversas com quem não tem perfil nem momento para fechar.</p></article>
       <article class="card chal rv"><span class="n">03</span><h3>Meta aprende errado</h3><p class="d">Sem rastreamento, a campanha otimiza para o clique mais fácil, e não para o cliente que compra.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 2b · PÁGINA ATUAL -->
+<section class="sec" id="pagina-atual" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Diagnóstico · Página atual</p>
+      <h2 class="h2">Hoje, todo clique vai direto para o comercial</h2>
+      <p class="note">Análise da página de links do perfil (bio.site/_jmpatrimonial). Ela apresenta bem a trajetória, mas não filtra, não mede e não prepara o lead antes da conversa.</p>
+    </div>
+    <div class="diag">
+      <div class="phone-col rv">
+        <div class="phone" aria-hidden="true">
+          <span class="pin" style="left:-12px;top:40px">5</span>
+          <span class="pin" style="right:-12px;top:268px">4</span>
+          <span class="pin" style="left:-12px;top:352px">2</span>
+          <span class="pin" style="right:-12px;top:420px">1</span>
+          <span class="pin" style="left:-12px;top:560px">3</span>
+          <div class="scr">
+            <div class="url">bio.site/_jmpatrimonial</div>
+            <div class="av"></div>
+            <div class="nm">Jéssica Moreira</div>
+            <div class="bio"><i style="width:92%"></i><i style="width:84%"></i><i style="width:90%"></i><i style="width:70%"></i><i style="width:78%"></i></div>
+            <div class="icons"><span>IG</span><span>@</span><span>WA</span></div>
+            <div class="lk"><b></b>Faça seu diagnóstico</div>
+            <div class="lk"><b></b>Consórcio como instrumento de crescimento</div>
+            <span class="wa">Os dois botões e o ícone abrem <em>wa.me</em>, o mesmo número, sem mensagem</span>
+          </div>
+        </div>
+        <p class="phone-cap">Esquema da página atual: os números ligam cada ponto à análise.</p>
+      </div>
+      <div class="flaws">
+        <article class="card flaw crit rv"><span class="k">1</span><div><span class="tagc">Ponto crítico</span><h3>O lead chega ao comercial sem nenhuma qualificação</h3><p class="d">Os dois botões e o ícone levam ao mesmo WhatsApp, sem nenhuma etapa antes. Ninguém informa objetivo, valor de crédito ou prazo. O comercial abre cada conversa do zero e trata o curioso e o investidor da mesma forma.</p></div></article>
+        <article class="card flaw rv"><span class="k">2</span><div><h3>“Faça seu diagnóstico” promete algo que não existe</h3><p class="d">O botão sugere uma análise, mas abre uma conversa vazia. O lead espera receber um diagnóstico e precisa começar explicando a própria situação. A expectativa quebra no primeiro clique.</p></div></article>
+        <article class="card flaw rv"><span class="k">3</span><div><h3>Conversa sem contexto e sem mensagem pronta</h3><p class="d">Os links do WhatsApp não têm texto pré-preenchido. Quem clica precisa decidir o que escrever, e parte desiste ali. Quem escreve chega sem dizer de qual botão veio nem o que procura.</p></div></article>
+        <article class="card flaw rv"><span class="k">4</span><div><h3>Sem prova, sem método, sem promessa clara</h3><p class="d">A autoridade (economista, 15 anos no maior banco da América Latina) fica num parágrafo corrido. Não há depoimentos, números, etapas do método nem uma promessa direta no topo. O botão “Consórcio como instrumento de crescimento” parece conteúdo, mas também leva ao WhatsApp.</p></div></article>
+        <article class="card flaw rv"><span class="k">5</span><div><h3>Nada é medido, e a Meta não aprende</h3><p class="d">Os links não têm parâmetros de origem nem passam por uma página com pixel próprio. Não dá para saber quantos clicaram, de onde vieram nem quem virou cliente. É uma página de terceiros, sem domínio próprio, onde Pixel, GTM e API de Conversões não entram como no funil proposto.</p></div></article>
+      </div>
+    </div>
+    <div class="flow">
+      <div class="card fl now rv"><span class="eyebrow">Caminho hoje</span><div class="chain"><span>Anúncio ou perfil</span><i>→</i><span>Página de links</span><i>→</i><span>WhatsApp</span></div><p>O comercial recebe todo mundo, sem dados e sem prioridade.</p></div>
+      <div class="card fl new rv"><span class="eyebrow">Caminho proposto</span><div class="chain"><span>Vídeo e perfil</span><i>→</i><span>Landing page</span><i>→</i><span>Simulação</span><i>→</i><span class="g">Comercial com nota A, B ou C</span></div><p>O lead chega com objetivo, valor e prazo respondidos, e cada etapa é medida.</p></div>
     </div>
   </div>
 </section>
